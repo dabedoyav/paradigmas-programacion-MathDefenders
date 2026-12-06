@@ -1,6 +1,8 @@
 # Compiled Java classes & packages
 *.class
 *.jar
+# Excepcion: el JAR ejecutable de la entrega se versiona en la raiz
+!/MathDefenders.jar
 *.war
 *.ear
 *.nar

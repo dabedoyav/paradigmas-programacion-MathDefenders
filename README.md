@@ -69,23 +69,25 @@ La primera ejecución tarda un poco mientras se descargan las dependencias. Al t
 
 ---
 
-## Estado del proyecto por entregas
+## Diagramas UML del modelo
 
-- **Entrega 1 (Semana 3):** Propuesta formal, reglas del juego, niveles, puntuación y mockups aprobados.
-- **Entrega 2 (Semana 5 — Lista):** Modelo de negocio completo en `com.mathdefenders.modelo`, pruebas unitarias automatizadas en JUnit 5 (71 pruebas en 8 clases) y documentación HTML generada con Javadoc (incluyendo miembros privados).
-- **Entrega 3 (Semanas 7 y 8 — Pendiente):** Interfaz gráfica completa en JavaFX, controladores, diagramas UML actualizados y presentación de sustentación.
+Cada integrante dibuja el **diagrama de clases UML** de las clases del modelo que desarrolló en la Entrega 2. Al final se unen en un diagrama general.
 
----
+| Integrante | Clases que debe diagramar | Archivo que entrega |
+|---|---|---|
+| **Diego Bedoya Velásquez** | `NivelDificultad`, `EstadoPartida`, `Jugador` | `docs/uml/uml-bedoya.png` |
+| **Diego Buitrago González** | `Torre`, `RetoMatematico` | `docs/uml/uml-buitrago-gonzalez.png` |
+| **Javier Buitrago Flórez** | `GeneradorNivel`, `NivelBasico`, `NivelIntermedio`, `NivelAvanzado`, `FabricaGeneradores` | `docs/uml/uml-buitrago-florez.png` |
+| **Santiago Borda Gutiérrez** | `Partida`, `ResultadoRonda`, `ResumenPartida` | `docs/uml/uml-borda.png` |
+| **Yeimmy Bernal Tejedor** | `RegistroPuntaje`, `GestorPuntajes` | `docs/uml/uml-bernal.png` |
+| **Por definir** | Diagrama general que une las 15 clases del modelo | `docs/uml/uml-general.png` |
 
-## Reparto de actividades y clases del modelo (Entrega 2)
+**Qué debe incluir cada diagrama**
+- Cada clase con su nombre, atributos (con visibilidad `+`, `-`, `#` y tipo) y métodos (con parámetros y tipo de retorno).
+- Los enumerados marcados como `<<enumeration>>` y las interfaces o clases abstractas, si las hay.
+- Las relaciones con las demás clases del modelo: herencia, asociación, composición y dependencia, con su multiplicidad.
 
-| Integrante | Clases y componentes asignados |
-|---|---|
-| **Diego Bedoya Velásquez** | `NivelDificultad`, `EstadoPartida`, `Jugador` + pruebas unitarias y Javadoc |
-| **Diego Buitrago González** | `Torre`, `RetoMatematico` + pruebas unitarias y Javadoc |
-| **Javier Buitrago Flórez** | `GeneradorNivel`, `NivelBasico`, `NivelIntermedio`, `NivelAvanzado`, `FabricaGeneradores` + pruebas unitarias y Javadoc |
-| **Santiago Borda Gutiérrez** | `Partida`, `ResultadoRonda`, `ResumenPartida` + pruebas unitarias y Javadoc |
-| **Yeimmy Bernal Tejedor** | `RegistroPuntaje`, `GestorPuntajes`, pruebas unitarias de ranking , configuración Maven (`pom.xml`, `mvnw`) y generación de Javadoc |
+**Cómo hacerlo:** se puede usar cualquier herramienta (draw.io, PlantUML, Lucidchart, etc.). La fuente es el código de `src/main/java/com/mathdefenders/modelo/`. Se exporta en PNG o PDF y se guarda en `docs/uml/`.
 
 ---
 
@@ -96,9 +98,24 @@ C:\paradigmas de programacion
 ├── pom.xml
 ├── mvnw / mvnw.cmd
 ├── .mvn/wrapper/
+├── MathDefenders.jar            # JAR ejecutable (Windows, Java 17 o superior)
 ├── docs/
-│   └── apidocs/                 # Documentación HTML Javadoc generada (index.html)
+│   ├── apidocs/                 # Documentación HTML Javadoc generada (index.html)
+│   └── uml/                     # Diagramas de clases UML (Entrega 3)
 └── src/
+    ├── main/resources/com/mathdefenders/vista/
+    │   └── estilos.css              # Estilos visuales de la interfaz
+    ├── main/java/com/mathdefenders/controlador/
+    │   ├── package-info.java
+    │   └── ControladorJuego.java    # Controlador MVC: conecta vistas y modelo
+    ├── main/java/com/mathdefenders/vista/
+    │   ├── package-info.java
+    │   ├── Lanzador.java            # Clase principal del JAR y punto de entrada desde un IDE
+    │   ├── MathDefendersApp.java    # Aplicación JavaFX principal
+    │   ├── VistaMenu.java
+    │   ├── VistaPartida.java
+    │   ├── VistaRanking.java
+    │   └── VistaResumen.java
     ├── main/java/com/mathdefenders/modelo/
     │   ├── package-info.java
     │   ├── EstadoPartida.java
