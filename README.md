@@ -69,28 +69,6 @@ La primera ejecución tarda un poco mientras se descargan las dependencias. Al t
 
 ---
 
-## Diagramas UML del modelo
-
-Cada integrante dibuja el **diagrama de clases UML** de las clases del modelo que desarrolló en la Entrega 2. Al final se unen en un diagrama general.
-
-| Integrante | Clases que debe diagramar | Archivo que entrega |
-|---|---|---|
-| **Diego Bedoya Velásquez** | `NivelDificultad`, `EstadoPartida`, `Jugador` | `docs/uml/uml-bedoya.png` |
-| **Diego Buitrago González** | `Torre`, `RetoMatematico` | `docs/uml/uml-buitrago-gonzalez.png` |
-| **Javier Buitrago Flórez** | `GeneradorNivel`, `NivelBasico`, `NivelIntermedio`, `NivelAvanzado`, `FabricaGeneradores` | `docs/uml/uml-buitrago-florez.png` |
-| **Santiago Borda Gutiérrez** | `Partida`, `ResultadoRonda`, `ResumenPartida` | `docs/uml/uml-borda.png` |
-| **Yeimmy Bernal Tejedor** | `RegistroPuntaje`, `GestorPuntajes` | `docs/uml/uml-bernal.png` |
-| **Por definir** | Diagrama general que une las 15 clases del modelo | `docs/uml/uml-general.png` |
-
-**Qué debe incluir cada diagrama**
-- Cada clase con su nombre, atributos (con visibilidad `+`, `-`, `#` y tipo) y métodos (con parámetros y tipo de retorno).
-- Los enumerados marcados como `<<enumeration>>` y las interfaces o clases abstractas, si las hay.
-- Las relaciones con las demás clases del modelo: herencia, asociación, composición y dependencia, con su multiplicidad.
-
-**Cómo hacerlo:** se puede usar cualquier herramienta (draw.io, PlantUML, Lucidchart, etc.). La fuente es el código de `src/main/java/com/mathdefenders/modelo/`. Se exporta en PNG o PDF y se guarda en `docs/uml/`.
-
----
-
 ## Estructura del proyecto
 
 ```text
