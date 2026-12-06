@@ -3,7 +3,7 @@
 Proyecto grupal del módulo **Paradigmas de Programación** (Institución Universitaria Politécnico Grancolombiano — Facultad de Ingeniería, Diseño e Innovación).
 
 - **Tutor:** David Seligmann
-- **Tecnologías:** Java (compilación con `--release 17`, verificado en JDK 26.0.1), Apache Maven (`3.9.16` + Maven Wrapper), JUnit Jupiter `5.14.4` y Javadoc.
+- **Tecnologías:** Java (compilación con `--release 17`, verificado en JDK 26.0.1), JavaFX `21.0.6`, Apache Maven (`3.9.16` + Maven Wrapper), JUnit Jupiter `5.14.4` y Javadoc.
 - **Arquitectura:** Programación Orientada a Objetos (POO) con patrón **Modelo–Vista–Controlador (MVC)**. El paquete `com.mathdefenders.modelo` está completamente desacoplado de JavaFX.
 
 ---
@@ -19,6 +19,53 @@ Para obtener una copia del repositorio:
 ```bash
 git clone https://github.com/dabedoyav/paradigmas-programacion-MathDefenders.git
 ```
+
+---
+
+## Cómo ejecutar el juego en Windows
+
+### Prerrequisitos
+
+1. **Java JDK 17 o superior.** Si no lo tienes, descarga el instalador `.msi` de [Eclipse Temurin](https://adoptium.net/es/temurin/releases/) (versión 17, 21 o más reciente). Durante la instalación activa las opciones **"Set JAVA_HOME variable"** y **"Add to PATH"**.
+2. **Conexión a internet la primera vez.** El Maven Wrapper descarga automáticamente Maven, JavaFX y las demás dependencias. **No hace falta instalar Maven ni JavaFX por separado.**
+3. **Git (opcional).** Solo si vas a clonar el repositorio. También puedes descargarlo como ZIP desde GitHub (**Code → Download ZIP**) y descomprimirlo.
+
+Para verificar que Java quedó bien instalado, abre una terminal nueva y ejecuta:
+
+```powershell
+java -version
+echo $env:JAVA_HOME
+```
+
+El primer comando debe mostrar la versión 17 o superior, y el segundo la carpeta donde quedó instalado el JDK. Si `JAVA_HOME` sale vacío, configúralo en **Configuración → Sistema → Información → Configuración avanzada del sistema → Variables de entorno** y abre una terminal nueva.
+
+### Ejecutar
+
+Abre **PowerShell** en la carpeta del proyecto (donde está el archivo `pom.xml`) y ejecuta:
+
+```powershell
+.\mvnw.cmd clean javafx:run
+```
+
+Si usas el **Símbolo del sistema (CMD)**, el comando es:
+
+```bat
+mvnw.cmd clean javafx:run
+```
+
+La primera ejecución tarda un poco mientras se descargan las dependencias. Al terminar se abre la ventana del juego con el menú principal. Para cerrar el juego basta con cerrar la ventana.
+
+### Problemas frecuentes
+
+| Mensaje o síntoma | Solución |
+|---|---|
+| `'java' no se reconoce como un comando...` | Java no está instalado o no está en el `PATH`. Reinstala Temurin marcando **"Add to PATH"** y abre una terminal nueva. |
+| `JAVA_HOME not found` o `JAVA_HOME is set to an invalid directory` | Configura la variable `JAVA_HOME` apuntando a la carpeta del JDK (por ejemplo `C:\Program Files\Eclipse Adoptium\jdk-21...`) y abre una terminal nueva. |
+| `release version 17 not supported` | Tienes una versión de Java anterior a la 17. Instala el JDK 17 o superior. |
+| `'.\mvnw.cmd' no se reconoce...` o `there is no POM in this directory` | No estás en la carpeta del proyecto. Muévete con `cd` a la carpeta que contiene `pom.xml` y vuelve a intentarlo. |
+| Falla la descarga de dependencias | Revisa la conexión a internet (o la red/proxy de la universidad) y vuelve a ejecutar el comando. |
+
+> En macOS o Linux el comando equivalente es `./mvnw clean javafx:run` (si aparece "permission denied", ejecuta antes `chmod +x mvnw`).
 
 ---
 
